@@ -1,4 +1,5 @@
 import json,os,re
+os.umask(0o22)
 F=re.findall
 W=lambda s:F(r'\w+',s)
 N=lambda s:[x for x in W(s)if x[0].isupper()and x!='I']
@@ -19,6 +20,4 @@ if p and[x.lower()for x in W(s)]==[x.lower()for x in W(p[-1])]:s+=' again'
 q=N(m)
 d='/output/'+i[:-3]+'.out'
 os.makedirs('/output',exist_ok=True)
-os.chmod('/output',0o755)
 open(d,'w').write(json.dumps({'reply':s,'remember':[' '.join(q)]if q else[]})+'\n')
-os.chmod(d,0o644)
